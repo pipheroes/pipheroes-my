@@ -16,12 +16,8 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out public source repository
-        uses: actions/checkout@v4
-        with:
-          repository: pipheroes/pipheroes-blog
-          ref: main
-          path: source
+      - name: Clone public source repository
+        run: git clone --depth 1 https://github.com/pipheroes/pipheroes-blog.git source
 
       - name: Set up Node.js
         uses: actions/setup-node@v4

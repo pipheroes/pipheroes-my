@@ -1,0 +1,55 @@
+name: Publish Articles
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-articles-my
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out language website
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Clone public article source
+        run: git clone --depth 1 https://github.com/pipheroes/pipheroes-blog.git /tmp/pipheroes-blog
+
+      - name: Build my articles
+        working-directory: /tmp/pipheroes-blog
+        run: |
+          npm install --no-audit --no-fund
+          npm run build:my
+
+      - name: Prepare Pages output
+        run: |
+          mkdir -p publish
+          for item in * .[^.]*; do
+            [ -e "$item" ] || continue
+            case "$item" in
+              .git|publish) continue ;;
+            esac
+            cp -a "$item" publish/
+          done
+          cp -a "/tmp/pipheroes-blog/dist/my/." publish/
+          touch publish/.nojekyll
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: ./publish
+          commit_message: "Publish my articles from pipheroes-blog"

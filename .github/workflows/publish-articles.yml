@@ -16,8 +16,15 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out language website
+      - name: Check out language website source
         uses: actions/checkout@v4
+
+      - name: Check out current Pages website
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: pages
+          persist-credentials: false
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -36,13 +43,7 @@ jobs:
       - name: Prepare Pages output
         run: |
           mkdir -p publish
-          for item in * .[^.]*; do
-            [ -e "$item" ] || continue
-            case "$item" in
-              .git|publish) continue ;;
-            esac
-            cp -a "$item" publish/
-          done
+          find pages -mindepth 1 -maxdepth 1 ! -name .git -exec cp -a {} publish/ \;
           cp -a "/tmp/pipheroes-blog/dist/my/." publish/
           touch publish/.nojekyll
 

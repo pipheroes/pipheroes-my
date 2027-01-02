@@ -24,10 +24,15 @@ for (const file of htmlFiles) {
   const relativeRoot = path.relative(path.dirname(file), root).split(path.sep).join("/");
   const prefix = relativeRoot ? relativeRoot + "/" : "";
   const scriptPath = prefix + "assets/js/language-switcher.js";
+  const themePath = prefix + "assets/css/light-theme.css";
   let html = original;
 
   if (!html.includes("language-switcher.js")) {
     html = html.replace(/<\/body\s*>/i, '<script src="' + scriptPath + '" defer></script>\n</body>');
+  }
+
+  if (!html.includes("light-theme.css")) {
+    html = html.replace(/<\/head\s*>/i, '<link rel="stylesheet" href="' + themePath + '">\n</head>');
   }
 
   if (html !== original) {
@@ -36,4 +41,4 @@ for (const file of htmlFiles) {
   }
 }
 
-console.log("Added the language switcher to " + updated + " HTML pages.");
+console.log("Updated shared assets on " + updated + " HTML pages.");

@@ -1,0 +1,74 @@
+:root {
+  color-scheme: light !important;
+  --bg: #f8f8f8;
+  --panel: #ffffff;
+  --panel2: #f0f2f4;
+  --text: #20242b;
+  --muted: #69717d;
+  --accent: #287a61;
+  --line: #e3e6eb;
+}
+
+html {
+  color-scheme: light !important;
+  background: #f8f8f8 !important;
+}
+
+body {
+  background: #f8f8f8 !important;
+  background-image: none !important;
+  color: #20242b !important;
+}
+
+main {
+  color: #20242b;
+}
+
+article,
+.item,
+.card,
+.post,
+.widget,
+.search {
+  color: #20242b;
+}
+
+article,
+main {
+  background-color: #ffffff;
+}
+
+a {
+  color: #287a61;
+}
+
+input,
+textarea,
+select {
+  color: #20242b;
+  background: #ffffff;
+  border-color: #d8dde4;
+}
+
+footer {
+  color: #69717d !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  html,
+  body {
+    color-scheme: light !important;
+    background: #f8f8f8 !important;
+    color: #20242b !important;
+  }
+
+  article,
+  main {
+    background-color: #ffffff !important;
+    color: #20242b !important;
+  }
+
+  footer {
+    color: #69717d !important;
+  }
+}

@@ -28,11 +28,11 @@ for (const file of htmlFiles) {
   let html = original;
 
   if (!html.includes("language-switcher.js")) {
-    html = html.replace(/<\\/body\\s*>/i, '<script src="' + scriptPath + '" defer></script>\\n</body>');
+    html = html.replace(/<\/body\s*>/i, '<script src="' + scriptPath + '" defer></script>\n</body>');
   }
 
   if (!html.includes("light-theme.css")) {
-    html = html.replace(/<\\/head\\s*>/i, '<link rel="stylesheet" href="' + themePath + '">\\n</head>');
+    html = html.replace(/<\/head\s*>/i, '<link rel="stylesheet" href="' + themePath + '">\n</head>');
   }
 
   if (html !== original) {
